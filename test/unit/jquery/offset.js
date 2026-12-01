@@ -7,7 +7,14 @@ QUnit.test( ".offset()", function( assert ) {
 	var bogus = { top: 0, left: 0 };
 
 	expectNoWarning( assert, ".offset() on body", function() {
-		var offset = jQuery( "body" ).offset();
+		var offset,
+			$body = jQuery( "body" ),
+			origMargin = $body[ 0 ].style.margin;
+
+		// QUnit 3 CSS resets the body margin to 0
+		$body[ 0 ].style.margin = "8px";
+		offset = $body.offset();
+		$body[ 0 ].style.margin = origMargin;
 
 		assert.ok( offset.top > 1, "non-zero top offset" );
 		assert.ok( offset.left > 1, "non-zero left offset" );
